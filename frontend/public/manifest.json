@@ -1,0 +1,10 @@
+{
+  "name": "SafeHer",
+  "short_name": "SafeHer",
+  "description": "One-tap SOS, helplines, legal rights and health tools for women in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2c1038",
+  "theme_color": "#2c1038",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
