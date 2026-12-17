@@ -29,7 +29,6 @@ The site also has light and dark themes, works on phones and desktops, and respe
 | Machine learning | PyTorch for training, plain JavaScript for running the model |
 | External services | Google Gemini (assistant), Twilio (SMS), Brevo (email) |
 | Testing | Node's built-in test runner, in-memory MongoDB |
-| Hosting | Vercel or Render |
 
 ## Architecture
 
@@ -67,12 +66,12 @@ server/         Express API
   src/models/       User and Message
 shared/         Rules used by both sides, such as phone numbers and the SOS message
 ml/             Training script for the ultrasound model
-api/            Entry point for Vercel
+api/            Serverless entry point for the API
 ```
 
 ### How it fits together
 
-**One address for the site and API.** On Vercel, the site is static and the API runs as a serverless function. On Render and similar hosts, one Express server handles both. Either way the sign-in cookie is first-party, and no CORS setup is needed.
+**One address for the site and API.** The React app and the Express API share a single origin, so the sign-in cookie is first-party and no CORS setup is needed. The API can run inside one Node server or as a serverless function.
 
 **The device comes first.** Contacts are saved in the browser before anything else, so SOS doesn't depend on an account or a working database. If a change can't reach the server, it is kept and synced on the next visit.
 
@@ -98,7 +97,7 @@ api/            Entry point for Vercel
 - Passwords are hashed with bcrypt, and resetting one signs out every other session.
 - Reset links expire after an hour, work once, and are stored only as a hash.
 - SOS texts go only to the user's own saved contacts. The browser can't choose other numbers.
-- Sign-in, SOS, chat and contact requests are rate limited. On serverless hosts, limits apply per running instance.
+- Sign-in, SOS, chat and contact requests are rate limited.
 - A content security policy and other protective headers are sent on every page.
 - Ultrasound images are never uploaded. Locations aren't stored.
 
@@ -134,13 +133,6 @@ Then open http://localhost:5173. To switch on accounts, AI answers, SMS or email
 | `npm test` | All tests. The first run downloads a temporary MongoDB |
 | `npm run build` | Build the site |
 | `npm start` | Serve the built site and API together |
-
-## Deployment
-
-- **Vercel:** import the repository. `vercel.json` has the build settings.
-- **Render:** create a Blueprint from the repository. `render.yaml` sets up the service.
-
-Add the settings listed in `server/.env.example` in the host's dashboard.
 
 ## Disclaimer
 
