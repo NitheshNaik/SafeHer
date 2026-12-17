@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+.vscode/
+.DS_Store
+*.log
+
+# model training
+ml/data/
+.venv/
+venv/
+__pycache__/
