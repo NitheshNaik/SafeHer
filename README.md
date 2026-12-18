@@ -1,6 +1,8 @@
 # SafeHer
 
-SafeHer is a web app for women in India that brings emergency help, legal rights and health guidance into one place. It is built around one idea: help should work before you sign up. SOS, helplines, rights and health tools are open to everyone, and an account only adds syncing between devices.
+**Live site: [safeher-pied-eta.vercel.app](https://safeher-pied-eta.vercel.app/)**
+
+SafeHer is a web app for women in India that brings emergency help, legal rights and health guidance into one place. It is built around one idea: help should work before you sign up. SOS, helplines, rights and health tools are open to everyone, and an account only adds syncing between devices and automatic SOS texts.
 
 ## Features
 
